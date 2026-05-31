@@ -1,0 +1,27 @@
+<h2 mat-dialog-title>Confirmation</h2>
+
+<div mat-dialog-content>
+  <p>{{ data }}</p>
+</div>
+
+<div mat-dialog-actions class="d-flex justify-content-between">
+
+
+    <button
+    mat-raised-button
+    color="primary"
+    (click)="onYes()">
+    Yes
+  </button>
+  
+
+  <button
+    mat-raised-button
+    color="warn" class="mr-3"
+    (click)="onNo()">
+    No
+  </button>
+
+  
+
+</div>

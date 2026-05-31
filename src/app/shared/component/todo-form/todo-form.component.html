@@ -1,0 +1,43 @@
+
+
+<div class="card">
+    <div class="card-body">
+        <form #TodoForm="ngForm" (ngSubmit)="onSubmit()">
+            <label for="todoItem"><b>ToDoItem</b></label>
+            <input 
+            required
+            ngModel
+            #todoItem="ngModel"
+            name="todoItem"
+            class="form-control mb-2"
+            type="text">
+
+            <label for="isComplated"><b>ISCompalated</b></label>
+            <select 
+            required
+            ngModel
+            #iscomplated="ngModel"
+            class="form-control mb-3"
+            name="isComplated" 
+            >
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+
+        <button [disabled]="TodoForm.invalid"
+         mat-raised-button color="primary"
+         *ngIf="!isInEditMode"
+         type="submit"
+         class="w-100"
+        >ADD TODO
+        </button>
+        <button 
+        *ngIf="isInEditMode"
+         mat-raised-button color="warn"
+         class="w-100"
+         (click)="onupdateTodo()"
+        >UPDATE TODO
+        </button>
+        </form>
+    </div>
+</div>
